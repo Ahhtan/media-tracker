@@ -1,0 +1,7 @@
+Generic single-database configuration.
+
+This is the Alembic workflow you'll repeat every time you change your models:
+
+Edit your model
+alembic revision --autogenerate -m "description"
+alembic upgrade head
