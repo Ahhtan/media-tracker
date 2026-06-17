@@ -22,6 +22,7 @@ class MediaItem(Base):
     rating=Column(Integer, nullable=True)
     progress = Column(String, nullable=True)
     notes = Column(Text, nullable=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     tags = relationship("Tag", secondary=media_item_tags, back_populates="media_items")
